@@ -1,0 +1,71 @@
+<div class="container mt-4">
+  <h2>Ajouter un événement</h2>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+
+    <!-- Titre -->
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-control" formControlName="titre">
+      <div class="text-danger" *ngIf="eventForm.get('titre')?.touched && eventForm.get('titre')?.invalid">
+        <small *ngIf="eventForm.get('titre')?.errors?.['required']">Le titre est obligatoire.</small>
+        <small *ngIf="eventForm.get('titre')?.errors?.['minlength']">Minimum 5 caractères.</small>
+        <small *ngIf="eventForm.get('titre')?.errors?.['pattern']">Seulement des lettres.</small>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" formControlName="description"></textarea>
+      <div class="text-danger" *ngIf="eventForm.get('description')?.touched && eventForm.get('description')?.invalid">
+        <small *ngIf="eventForm.get('description')?.errors?.['required']">La description est obligatoire.</small>
+        <small *ngIf="eventForm.get('description')?.errors?.['minlength']">Minimum 30 caractères.</small>
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="mb-3">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-control" formControlName="date">
+      <div class="text-danger" *ngIf="eventForm.get('date')?.touched && eventForm.get('date')?.invalid">
+        <small *ngIf="eventForm.get('date')?.errors?.['required']">La date est obligatoire.</small>
+        <small *ngIf="eventForm.get('date')?.errors?.['futureDateInvalid']">
+          {{ eventForm.get('date')?.errors?.['futureDateInvalid'] }}
+        </small>
+      </div>
+    </div>
+
+    <!-- Prix -->
+    <div class="mb-3">
+      <label class="form-label">Prix (TND)</label>
+      <input type="text" class="form-control" formControlName="price">
+      <div class="text-danger" *ngIf="eventForm.get('price')?.touched && eventForm.get('price')?.invalid">
+        <small *ngIf="eventForm.get('price')?.errors?.['required']">Le prix est obligatoire.</small>
+        <small *ngIf="eventForm.get('price')?.errors?.['pattern']">Prix invalide.</small>
+      </div>
+    </div>
+
+    <!-- Nombre de places -->
+    <div class="mb-3">
+      <label class="form-label">Nombre de places</label>
+      <input type="number" class="form-control" formControlName="nbrPlaces">
+      <div class="text-danger" *ngIf="eventForm.get('nbrPlaces')?.touched && eventForm.get('nbrPlaces')?.invalid">
+        <small *ngIf="eventForm.get('nbrPlaces')?.errors?.['required']">Champ obligatoire.</small>
+        <small *ngIf="eventForm.get('nbrPlaces')?.errors?.['pattern']">Doit être ≤ 100.</small>
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="mb-3">
+      <label class="form-label">Image URL</label>
+      <input type="text" class="form-control" formControlName="image">
+    </div>
+
+    <!-- Button -->
+    <button class="btn btn-primary" type="submit" [disabled]="eventForm.invalid">
+      Ajouter
+    </button>
+
+  </form>
+</div>
